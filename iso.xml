@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<iso_project image_name="TIR.bin" cue_sheet="TIR.cue" no_xa="0">
+    <track type="data">
+        <identifiers system="PLAYSTATION" application="PLAYSTATION" volume="TIR_GAME"/>
+        <directory_tree>
+            <file name="SYSTEM.CNF" type="data" source="SYSTEM.CNF"/>
+            <file name="TIR.EXE" type="data" source="tir.exe"/>
+        </directory_tree>
+    </track>
+</iso_project>
