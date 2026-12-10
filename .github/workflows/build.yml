@@ -3,12 +3,15 @@ on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: ghcr.io/lameguy64/psn00bsdk:latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install PSn00bSDK
+        run: |
+          wget -qO sdk.zip https://github.com
+          unzip -q sdk.zip -d sdk
       - name: Compile ISO
         run: |
-          cmake -B build -DCMAKE_TOOLCHAIN_FILE=/opt/psn00bsdk/lib/libpsn00b/cmake/sdk.cmake
+          cmake -B build -DCMAKE_TOOLCHAIN_FILE=$PWD/sdk/lib/libpsn00b/cmake/sdk.cmake
           cmake --build build
       - uses: actions/upload-artifact@v4
         with:
