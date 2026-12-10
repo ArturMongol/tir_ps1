@@ -1,0 +1,18 @@
+name: Build PS1 ISO
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/lameguy64/psn00bsdk:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile ISO
+        run: |
+          cmake -B build -DCMAKE_TOOLCHAIN_FILE=/opt/psn00bsdk/lib/libpsn00b/cmake/sdk.cmake
+          cmake --build build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TIR_PS1_DISC
+          path: |
+            build/TIR.bin
+            build/TIR.cue
